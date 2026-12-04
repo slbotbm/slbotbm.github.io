@@ -3,3 +3,4 @@
 
 export const SITE_TITLE = 'Rimuksh Kansal';
 export const SITE_DESCRIPTION = 'Notes on things worth remembering.';
+export const SITE_URL = 'https://slbotbm.github.io';

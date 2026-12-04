@@ -1,18 +1,13 @@
 # build output and generated files
 dist/
-.astro/
 coverage/
 *.tsbuildinfo
 
 # dependencies and package-manager caches
 node_modules/
-.npm/
 .pnpm-store/
 
 # logs and temporary files
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
 pnpm-debug.log*
 *.log
 .cache/

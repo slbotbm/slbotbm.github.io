@@ -1,15 +1,24 @@
 @import 'katex/dist/katex.min.css';
 
 :root {
-	--paper: #242424;
-	--ink: #f2eee6;
-	--muted: #b8b2a8;
-	--rule: #5c5954;
+	--font-sans: system-ui, sans-serif;
+	--font-mono: ui-monospace, monospace;
+	color-scheme: dark;
+	--paper: #0a0a0a;
+	--ink: #ededed;
+	--muted: #a1a1a1;
+	--rule: #262626;
+	--surface: #171717;
+	--visited: #c4b5fd;
+	--syntax-keyword: #c4b5fd;
+	--syntax-string: #93c5fd;
+	--syntax-number: #fdba74;
 	color: var(--ink);
 	background: var(--paper);
 }
 body {
-	font-family: Verdana, Geneva, sans-serif;
+	min-height: 100svh;
+	font-family: var(--font-sans);
 	font-synthesis: none;
 	margin: 0;
 	padding: 0;
@@ -18,8 +27,9 @@ body {
 	word-wrap: break-word;
 	overflow-wrap: break-word;
 	color: var(--ink);
-	font-size: 19px;
+	font-size: 1.125rem;
 	line-height: 1.65;
+	-webkit-font-smoothing: antialiased;
 }
 main {
 	width: 1100px;
@@ -33,26 +43,27 @@ h3,
 h4,
 h5,
 h6 {
-	font-family: Verdana, Geneva, sans-serif;
-	font-weight: 700;
+	font-family: inherit;
+	font-weight: 600;
 	margin: 0 0 0.5rem 0;
-	color: #b9d7ec;
+	color: var(--ink);
 	line-height: 1.2;
+	letter-spacing: -0.035em;
 }
 h1 {
-	font-size: 3.052em;
+	font-size: clamp(2.25rem, 5vw, 3.25rem);
 }
 h2 {
-	font-size: 2.441em;
+	font-size: clamp(1.5rem, 3vw, 2rem);
 }
 h3 {
-	font-size: 1.953em;
+	font-size: 1.5rem;
 }
 h4 {
-	font-size: 1.563em;
+	font-size: 1.25rem;
 }
 h5 {
-	font-size: 1.25em;
+	font-size: 1.125rem;
 }
 strong,
 b {
@@ -79,6 +90,8 @@ textarea {
 input {
 	font-size: 16px;
 }
+button, input, textarea, select { font-family: inherit; }
+code, pre, kbd, samp { font-family: var(--font-mono); }
 table {
 	width: 100%;
 }
@@ -89,13 +102,15 @@ img {
 }
 code {
 	padding: 2px 5px;
-	background-color: #393939;
-	border-radius: 0;
+	background-color: var(--surface);
+	border-radius: 4px;
 }
 pre {
 	padding: 1.5em;
 	border: 1px solid var(--rule);
-	border-radius: 0;
+	border-radius: 8px;
+	background-color: var(--surface);
+	overflow-x: auto;
 }
 pre > code {
 	all: unset;
@@ -112,7 +127,7 @@ hr {
 }
 @media (max-width: 720px) {
 	body {
-		font-size: 18px;
+		font-size: 1rem;
 	}
 	main {
 		padding: 1em;
@@ -135,4 +150,54 @@ hr {
 	clip-path: inset(50%);
 	/* added line to stop words getting smushed together (as they go onto separate lines and some screen readers do not understand line feeds as a space */
 	white-space: nowrap;
+}
+
+header { border-bottom: 1px solid var(--rule); }
+nav {
+	width: 1100px;
+	max-width: calc(100% - 2rem);
+	margin: auto;
+	padding: 1.1rem 0;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+.site-title {
+	color: var(--ink);
+	font-weight: 500;
+	letter-spacing: -0.03em;
+	text-decoration: none;
+}
+.links { display: flex; align-items: center; gap: 1.2rem; }
+.links a { color: var(--muted); font-size: 0.9rem; text-decoration: none; }
+.links a:hover, .links a.active { color: var(--ink); }
+.links a:hover, .links a.active { text-decoration: underline; text-underline-offset: 0.2em; }
+.links a.active { font-weight: 500; }
+a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+:root, body, header, a, h1, h2, h3, h4, h5, h6, pre, code, hr, blockquote, .post-list time, .date {
+	transition: background-color 280ms ease, color 280ms ease, border-color 280ms ease;
+}
+.post-list { list-style: none; margin: 1rem 0 0; padding: 0; }
+.post-list li { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding: 0.35rem 0; }
+.post-list time { color: var(--muted); font-size: 0.9em; }
+.post-list a:visited { color: var(--visited); }
+main.post { width: calc(100% - 2em); max-width: 100%; margin: 0; }
+.hero-image { width: 100%; }
+.hero-image img { display: block; margin: 0 auto; }
+.prose { width: 1100px; max-width: calc(100% - 2em); margin: auto; padding: 1em; color: var(--ink); }
+.title { margin-bottom: 1em; padding: 1em 0; text-align: center; line-height: 1; }
+.title h1 { margin: 0 0 0.5em 0; }
+.date { margin-bottom: 0.5em; color: var(--muted); }
+.last-updated-on { font-style: italic; }
+.hljs-comment, .hljs-quote { color: var(--muted); }
+.hljs-keyword, .hljs-selector-tag, .hljs-literal { color: var(--syntax-keyword); }
+.hljs-string, .hljs-attr { color: var(--syntax-string); }
+.hljs-number, .hljs-built_in { color: var(--syntax-number); }
+.katex-display { overflow-x: auto; overflow-y: hidden; }
+@media (max-width: 560px) {
+	.post-list li { grid-template-columns: 1fr; gap: 0; }
+	nav { flex-wrap: wrap; gap: 0.5rem 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after { transition: none !important; }
 }
